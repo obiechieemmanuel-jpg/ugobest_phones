@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Checkout | Ugobest Phone Plug</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="checkout-container">
+  <h1>Checkout</h1>
+
+  <div class="order-summary">
+    <h2>🛒 Order Summary</h2>
+    <ul id="checkout-items"></ul>
+
+    <p class="total">
+      <strong>Total:</strong>
+      <span id="checkout-total">₦0</span>
+    </p>
+  </div>
+
+  <form class="checkout-form" id="orderForm">
+    <h2>Customer Details</h2>
+
+    <label>Full Name</label>
+    <input type="text" id="custName" required>
+
+    <label>Email</label>
+    <input type="email" id="custEmail" required>
+
+    <label>Phone</label>
+    <input type="tel" id="custPhone" value="+234" required>
+
+    <label>Delivery Address</label>
+    <textarea id="custAddress"></textarea>
+
+    <button type="submit" class="btn primary-btn" id="confirmBtn">
+      Confirm Order
+    </button>
+  </form>
+
+  <a href="index.html" class="back-link">← Back to shop</a>
+</div>
+
+<!-- EMAILJS -->
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+emailjs.init("t4yIVAeJptT5bjvu9");
+</script>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const itemsList = document.getElementById("checkout-items");
+const totalSpan = document.getElementById("checkout-total");
+const confirmBtn = document.getElementById("confirmBtn");
+
+/* RENDER CART */
+function renderCheckout() {
+  let total = 0;
+  itemsList.innerHTML = "";
+
+  if (!cart.length) {
+    itemsList.innerHTML = "<li>Your cart is empty</li>";
+    totalSpan.textContent = "₦0";
+    return;
+  }
+
+  cart.forEach(item => {
+    const sum = item.price * item.qty;
+    total += sum;
+    itemsList.innerHTML += `
+      <li>${item.name} × ${item.qty} — ₦${sum.toLocaleString()}</li>
+    `;
+  });
+
+  totalSpan.textContent = "₦" + total.toLocaleString();
+}
+renderCheckout();
+
+/* ORDER NUMBER */
+function generateOrderNumber() {
+  const d = new Date();
+  return `UGO-${d.getFullYear()}${d.getMonth()+1}${d.getDate()}-${Math.floor(1000 + Math.random()*9000)}`;
+}
+
+/* SUBMIT */
+document.getElementById("orderForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  if (!cart.length) return alert("Cart is empty");
+
+  confirmBtn.textContent = "Processing...";
+  confirmBtn.disabled = true;
+
+  let itemsText = "";
+  let total = 0;
+
+  cart.forEach(i => {
+    const sum = i.price * i.qty;
+    total += sum;
+    itemsText += `${i.name} × ${i.qty} — ₦${sum.toLocaleString()}\n`;
+  });
+
+  const orderNumber = generateOrderNumber();
+
+  const invoice = {
+    orderNumber,
+    name: custName.value,
+    email: custEmail.value,
+    phone: custPhone.value,
+    address: custAddress.value || "Not provided",
+    items: itemsText,
+    total: "₦" + total.toLocaleString(),
+    date: new Date().toLocaleString()
+  };
+
+  localStorage.setItem("invoice", JSON.stringify(invoice));
+
+  emailjs.send("ugobest_orders", "template_lyk3akp", {
+    customer_name: invoice.name,
+    customer_email: invoice.email,
+    order_items: itemsText,
+    order_total: invoice.total,
+    order_number: orderNumber
+  }).then(() => {
+    localStorage.removeItem("cart");
+    window.location.href = "sucess.html";
+  }).catch(err => {
+    console.error(err);
+    alert("Email failed");
+    confirmBtn.textContent = "Confirm Order";
+    confirmBtn.disabled = false;
+  });
+});
+</script>
+
+</body>
+</html>

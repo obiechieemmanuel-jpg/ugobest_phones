@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ugobest Phone Plug</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h1>Ugobest Phone Plug</h1>
+<p>Your Trusted Phone & Laptop Store in Ibusa and Beyond</p>
+
+<p><strong>About Us</strong></p>
+<p>
+We sell brand-new and UK-used smartphones, laptops, and accessories including
+chargers, screen guards, and batteries. We are reliable, customer-focused,
+and deliver nationwide.
+</p>
+
+<a href="phones.html" class="btn primary-btn">View Phones</a>
+<br><br>
+
+<a href="https://wa.me/2348162754991" target="_blank" class="btn whatsapp-btn">
+Chat on WhatsApp
+</a>
+
+<h2>WHY CHOOSE US</h2>
+<ul>
+  <li>✔ Operating since 2017</li>
+  <li>✔ Original & quality devices</li>
+  <li>✔ Nationwide delivery</li>
+  <li>✔ Trusted by hundreds of customers</li>
+</ul>
+
+<p><strong>Motto:</strong> Customer satisfaction is our priority.</p>
+
+<!-- BRAND DROPDOWN -->
+<select id="brandSelect" onchange="goToBrandPage()">
+  <option value="">-- Choose a brand --</option>
+  <option value="index.html">Home</option>
+  <option value="samsung.html">Samsung</option>
+  <option value="tecno.html">Tecno</option>
+  <option value="oppo.html">Oppo</option>
+  <option value="vivo.html">Vivo</option>
+  <option value="huawei.html">Huawei</option>
+  <option value="googlepixel.html">Google Pixel</option>
+  <option value="oneplus.html">OnePlus</option>
+</select>
+
+<br><br>
+            </div>
+
+            
+  <!-- apple  -->
+   <div id="iphone-models" class="product-models">
+    <h3>select apple Model</h3>
+    
+    <div class="model-card">
+      <img src="./images/iphone17-pro.png" alt="iPhone 17 Pro">
+      <p>iPhone 17 Pro</p>
+       <button onclick="addToCart('iPhone 17 Pro 256GB', 970000)">
+Add 256GB
+</button>
+
+<button onclick="addToCart('iPhone 17 Pro 512GB', 1560000)">
+Add 512GB
+</button>
+      </div>
+      <div class="model-card">
+      <img src="./images/iphone161.png" alt="iPhone 161">
+      <p>iPhone 16</p>
+      <p>Price: 256GB #970,000</p>
+       <p>Price: 512GB #1,560,000</p>
+      <button onclick="addToCart('iPhone 16 256GB', 970000)">
+        Add 256GB
+      </button>
+      <button onclick="addToCart('iPhone 16 512GB', 1560000)">
+        Add 512GB
+      </button>
+      </div>
+      <div class="model-card">
+    <img src="./images/Apple-watch-series10.png" alt="Apple Watch Series 10">
+    <p>Apple Watch Series 10</p>
+    <p>Price: 41mm #515,000</p>
+       <p>Price: 45mm #650,000</p>
+    <button type="button" onclick="addToCart('Apple Watch Series 10', 515000)">
+      Add 41mm        
+    </button>
+    <button type="button" onclick="addToCart('Apple Watch Series 10', 650000)">
+      Add 45mm        
+    </button>
+    </div>
+     <div class="model-card">
+    <img src="./images/iphone12-promax.png" alt="iPhone 12 Pro Max">
+    <p>iPhone 12 Pro Max</p>
+    <p>Price: 256GB #500,000</p>
+       <p>Price: 512GB #700,000</p>
+    <button onclick="addToCart('iPhone 12 Pro Max 256GB', 500000)">
+  Add 256GB
+</button>
+    <button onclick="addToCart('iPhone 12 Pro Max 512GB', 700000)">
+  Add 512GB
+</button>
+</div>
+
+    <div class="model-card">
+      <img src="./images/iphones13.png" alt="iPhone 13">
+      <p>iPhone 13</p>  
+      <p>Price: 256GB #485,000</p>
+       <p>Price: 512GB #530,000</p>
+      <button type="button" onclick="addToCart('iPhone 13 256GB', 485000)">
+        Add 256GB
+      </button>
+      <button type="button" onclick="addToCart('iPhone 13 512GB', 530000)">
+        Add 512GB
+      </button>
+      </div>
+      <div class="model-card">
+      <img src="./images/iphone-15-pro-max.png" alt="iPhone 15 Pro Max">
+      <p>iPhone 15 Pro Max</p>
+      <p>Price: 256GB #600,000</p>
+       <p>Price: 512GB #785,000</p>
+      <button type="button" onclick="addToCart('iPhone 15 Pro Max 256GB', 600000)">
+        Add Cart
+      </button>
+      <button type="button" onclick="addToCart('iPhone 15 Pro Max 512GB', 785000)">
+        Add 512GB
+      </button>
+      </div>
+      <div class="model-card">
+      <img src="./images/iPhone-162.png" alt="iPhone 16">
+      <p>iPhone 16</p>
+      <p>Price: 256GB #600,000</p>
+       <p>Price: 512GB #785,000</p>
+    <button onclick="addToCart('iPhone 16 Pro 512GB', 670000)">
+Add 512GB
+</button>
+      <button type="button" onclick="addToCart('iPhone 16', 750000)">
+        Add 256GB
+      </button>
+      </div>
+     
+      <div class="model-card">
+      <img src="./images/macbook5.png" alt="macbook5">
+      <p>MacBook 5</p>
+      <p>Price: 256GB #600,000</p>
+       <p>Price: 512GB #785,000</p>
+      <button type="button" onclick="addToCart('MacBook 5 256GB', 890000)">
+        Add 256GB
+</button>
+      <button type="button" onclick="addToCart('MacBook 5 512GB', 1120000)">
+        Add 512GB
+      </button>
+      </div>
+
+      <!-- CART SECTION -->
+<section id="cart">
+  <h2>🛒 Cart</h2>
+  <ul id="cart-items"></ul>
+  <p><strong>Total:</strong> <span id="cart-total">₦0</span></p>
+  </section>
+  
+  <button class="btn primary-btn" onclick="goToCheckout()"></button>
+
+  <a href="checkout.html" class="btn primary-btn">Checkout</a>
+</section>
+  <div>
+  <a href="index.html">⬅ Back to Home</a> 
+    </div>
+    <div>
+<a href="samsung.html">Next Page ➡</a>
+</div>
+<script src="cart.js"></script>
+<script>
+function goToBrandPage() {
+  const select = document.getElementById("brandSelect");
+  const page = select.value;
+
+  if (!page) return;
+
+  // Optional fade effect
+  document.body.style.opacity = "0";
+  document.body.style.transition = "opacity 0.3s ease";
+
+  setTimeout(() => {
+    window.location.href = page;
+  }, 300);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Successful | Ugobest Phone Plug</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div style="max-width:600px;margin:40px auto;text-align:center;">
+  <h1>🎉 Order Successful!</h1>
+  <p id="orderNo"></p>
+
+  <p>Thank you for shopping with <strong>Ugobest Phone Plug</strong>.</p>
+
+  <button onclick="downloadInvoice()" class="btn primary-btn">
+    📄 Download Invoice (PDF)
+  </button>
+
+  <br><br>
+
+  <a href="index.html" class="btn whatsapp-btn">
+    ⬅ Continue Shopping
+  </a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script>
+const invoice = JSON.parse(localStorage.getItem("invoice"));
+
+if (!invoice) {
+  document.body.innerHTML = "<h2 style='text-align:center'>Invoice not found</h2>";
+}
+
+document.getElementById("orderNo").innerHTML =
+  `<strong>Order Number:</strong> ${invoice.orderNumber}`;
+
+function downloadInvoice() {
+  const { jsPDF } = window.jspdf;
+  const pdf = new jsPDF();
+
+  pdf.setFontSize(18);
+  pdf.text("Ugobest Phone Plug", 20, 20);
+
+  pdf.setFontSize(12);
+  pdf.text(`Order Number: ${invoice.orderNumber}`, 20, 35);
+  pdf.text(`Date: ${invoice.date}`, 20, 45);
+
+  pdf.text("Customer", 20, 60);
+  pdf.text(`Name: ${invoice.name}`, 20, 70);
+  pdf.text(`Phone: ${invoice.phone}`, 20, 80);
+  pdf.text(`Address: ${invoice.address}`, 20, 90);
+
+  pdf.text("Items:", 20, 110);
+  pdf.text(invoice.items, 20, 120);
+
+  pdf.text(`Total: ${invoice.total}`, 20, 160);
+
+  pdf.save(`${invoice.orderNumber}.pdf`);
+}
+</script>
+
+</body>
+</html>
